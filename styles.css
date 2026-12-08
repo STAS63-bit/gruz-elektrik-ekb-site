@@ -35,8 +35,13 @@ header { position: relative; z-index: 3; background: var(--ink); border-bottom: 
 .brand-text strong { color: var(--text); font-size: 17px; letter-spacing: .015em; white-space: nowrap; }
 .brand-text small { color: #ff4d5a; font-size: 12px; font-weight: 650; letter-spacing: 0; }
 .header-cta { color: var(--cyan); }
-nav { display: flex; gap: clamp(14px, 2vw, 30px); color: var(--muted); font-size: 14px; }
-nav a:hover, .footer a:hover { color: var(--cyan); }
+nav { display: flex; align-items: center; gap: clamp(10px, 1.45vw, 22px); color: var(--muted); font-size: 13.5px; }
+nav a { white-space: nowrap; }
+nav a:hover, nav a[aria-current="page"], .footer a:hover { color: var(--cyan); }
+nav a.nav-osmotr { color: #ffffff; background: rgba(56, 189, 248, .18); border: 1px solid var(--cyan); border-radius: 6px; padding: 5px 11px; font-weight: 750; box-shadow: 0 0 12px rgba(56, 189, 248, .22); }
+nav a.nav-osmotr:hover, nav a.nav-osmotr[aria-current="page"] { background: var(--cyan); color: #0b1220; }
+nav a.nav-used { color: var(--text); border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 4px 10px; font-weight: 650; }
+nav a.nav-used:hover { border-color: var(--cyan); color: var(--cyan); }
 .header-cta { font-size: 14px; font-weight: 700; }
 .menu-toggle { display: none; }
 

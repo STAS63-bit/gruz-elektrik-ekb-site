@@ -30,28 +30,31 @@ document.addEventListener('keydown', event => {
 });
 
 const photoDialog = document.querySelector('#photo-dialog');
-const photoCaption = photoDialog.querySelector('p');
-function clearPhoto() {
-  const current = photoDialog.querySelector('img');
-  if (current) current.remove();
+const worksEl = document.querySelector('#works');
+if (photoDialog && worksEl) {
+  const photoCaption = photoDialog.querySelector('p');
+  function clearPhoto() {
+    const current = photoDialog.querySelector('img');
+    if (current) current.remove();
+  }
+  worksEl.addEventListener('click', event => {
+    const button = event.target.closest('.work-image');
+    if (!button) return;
+    const image = button.querySelector('img');
+    clearPhoto();
+    const largeImage = document.createElement('img');
+    largeImage.alt = image.alt;
+    largeImage.src = image.currentSrc || image.src;
+    photoDialog.insertBefore(largeImage, photoCaption);
+    photoCaption.textContent = image.alt;
+    photoDialog.showModal();
+  });
+  photoDialog.querySelector('button').addEventListener('click', () => photoDialog.close());
+  photoDialog.addEventListener('click', event => {
+    if (event.target === photoDialog) photoDialog.close();
+  });
+  photoDialog.addEventListener('close', clearPhoto);
 }
-document.querySelector('#works').addEventListener('click', event => {
-  const button = event.target.closest('.work-image');
-  if (!button) return;
-  const image = button.querySelector('img');
-  clearPhoto();
-  const largeImage = document.createElement('img');
-  largeImage.alt = image.alt;
-  largeImage.src = image.currentSrc || image.src;
-  photoDialog.insertBefore(largeImage, photoCaption);
-  photoCaption.textContent = image.alt;
-  photoDialog.showModal();
-});
-photoDialog.querySelector('button').addEventListener('click', () => photoDialog.close());
-photoDialog.addEventListener('click', event => {
-  if (event.target === photoDialog) photoDialog.close();
-});
-photoDialog.addEventListener('close', clearPhoto);
 
 const metrikaId = 114948623;
 for (const link of document.querySelectorAll('a[data-goal]')) {
