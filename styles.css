@@ -33,7 +33,7 @@ header { position: relative; z-index: 3; background: var(--ink); border-bottom: 
 .brand-logo { width: 54px; height: 54px; border-radius: 12px; border: 1px solid var(--line); flex: 0 0 auto; object-fit: cover; }
 .brand-text { display: grid; gap: 3px; min-width: 0; line-height: 1.1; }
 .brand-text strong { color: var(--text); font-size: 17px; letter-spacing: .015em; white-space: nowrap; }
-.brand-text small { color: var(--muted); font-size: 12px; font-weight: 560; letter-spacing: 0; }
+.brand-text small { color: #ff4d5a; font-size: 12px; font-weight: 650; letter-spacing: 0; }
 .header-cta { color: var(--cyan); }
 nav { display: flex; gap: clamp(14px, 2vw, 30px); color: var(--muted); font-size: 14px; }
 nav a:hover, .footer a:hover { color: var(--cyan); }
