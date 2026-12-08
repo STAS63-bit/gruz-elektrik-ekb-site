@@ -53,9 +53,7 @@ photoDialog.addEventListener('click', event => {
 });
 photoDialog.addEventListener('close', clearPhoto);
 
-// Счётчик Метрики не подключён. Когда будет ID аккаунта Евгения, достаточно одной строки:
-// const metrikaId = 00000000;
-const metrikaId = null;
+const metrikaId = 114948623;
 for (const link of document.querySelectorAll('a[data-goal]')) {
   link.addEventListener('click', () => {
     if (metrikaId && typeof window.ym === 'function') {
